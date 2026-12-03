@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grobizzz – Create Your Business Website</title>
+  <link rel="stylesheet" href="css/form.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+<style id="palette-critical">
+.palette-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))!important;gap:18px!important;margin-top:12px!important;width:100%!important}
+.palette-card{display:flex!important;flex-direction:column!important;padding:0!important;margin:0!important;border:3px solid transparent!important;border-radius:14px!important;background:#fff!important;cursor:pointer!important;overflow:hidden!important;box-shadow:0 3px 12px rgba(0,0,0,.1)!important;min-height:180px!important;width:100%!important;font:inherit!important;text-align:left!important}
+.palette-card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.14)!important}
+.palette-card.selected{border-color:#111!important;box-shadow:0 0 0 2px #111,0 8px 24px rgba(0,0,0,.15)!important}
+.palette-swatches{display:flex!important;flex-direction:column!important;height:130px!important;width:100%!important;flex-shrink:0!important}
+.palette-swatches .sw{display:block!important;flex:1 1 0!important;width:100%!important;min-height:28px!important;height:auto!important}
+.palette-card strong{display:block!important;padding:12px!important;font-size:13px!important;font-weight:600!important;color:#222!important;background:#fff!important}
+</style>
+  <link rel="stylesheet" href="css/loader.css?v=3" />
+  <script src="js/loader.js?v=3"></script>
+  <link rel="stylesheet" href="css/build-animation.css?v=3" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar / Progress -->
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">G</span>
+        <span class="logo-text">Grobizzz</span>
+      </div>
+      <p class="tagline">Your website in 60 seconds</p>
+
+      <nav class="steps-nav">
+        <div class="step-item active" data-step="1">
+          <div class="step-number">1</div>
+          <div class="step-info">
+            <strong>Basic Info</strong>
+            <span>Business details</span>
+          </div>
+        </div>
+        <div class="step-item" data-step="2">
+          <div class="step-number">2</div>
+          <div class="step-info">
+            <strong>Contact & Location</strong>
+            <span>Address & phone</span>
+          </div>
+        </div>
+        <div class="step-item" data-step="3">
+          <div class="step-number">3</div>
+          <div class="step-info">
+            <strong>Branding</strong>
+            <span>Logo & colours</span>
+          </div>
+        </div>
+        <div class="step-item" data-step="4">
+          <div class="step-number">4</div>
+          <div class="step-info">
+            <strong>Hero Section</strong>
+            <span>Main banner</span>
+          </div>
+        </div>
+        <div class="step-item" data-step="5">
+          <div class="step-number">5</div>
+          <div class="step-info">
+            <strong>Menu / Services</strong>
+            <span>What you offer</span>
+          </div>
+        </div>
+        <div class="step-item" data-step="6">
+          <div class="step-number">6</div>
+          <div class="step-info">
+            <strong>Gallery</strong>
+            <span>Photos & videos</span>
+          </div>
+        </div>
+        <div class="step-item" data-step="7">
+          <div class="step-number">7</div>
+          <div class="step-info">
+            <strong>Ordering & Social</strong>
+            <span>Links & reviews</span>
+          </div>
+        </div>
+        <div class="step-item" data-step="8">
+          <div class="step-number">8</div>
+          <div class="step-info">
+            <strong>Final Settings</strong>
+            <span>Domain & launch</span>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-text">Step <span id="current-step-display">1</span> of 8</div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill" style="width: 12.5%"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Form Area -->
+    <main class="main">
+      <header class="main-header">
+        <h1 id="step-title">Basic Business Information</h1>
+        <p id="step-desc">Tell us about your business so we can create a professional website for you.</p>
+      </header>
+
+      <form id="grobizzz-form" novalidate>
+        <!-- ==================== STEP 1: Basic Info ==================== -->
+        <section class="form-step active" data-step="1">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Business Type <span class="required">*</span></label>
+              <p class="helper" style="margin-bottom:12px">Search or choose your business type. The form and profile template will adapt automatically.</p>
+              <input type="hidden" name="category" id="field-category" value="" required />
+              <input type="hidden" name="template_slug" id="field-template" value="modern" />
+              <div class="biz-type-search-wrap">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input type="search" id="biz-type-search" placeholder="Search e.g. healthcare, gym, fashion, lawyer…" autocomplete="off" />
+                <button type="button" id="biz-type-search-clear" class="biz-search-clear" hidden title="Clear">×</button>
+              </div>
+              <p id="biz-type-search-empty" class="helper" hidden style="margin:8px 0 4px;color:#b91c1c">No exact match. Choose “Other” or try another keyword.</p>
+              <div class="biz-type-grid" id="biz-type-grid">
+                <button type="button" class="biz-type-card" data-type="doctors" data-keywords="doctor doctors clinic hospital hospitals healthcare medical physician health care nurse dentist dental" data-template="service"
+                  <span class="biz-type-icon">🩺</span>
+                  <strong>Doctors</strong>
+                  <small>Clinic &amp; services</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="hotels" data-keywords="hotel hotels stay lodging accommodation hospitality room booking" data-template="modern"
+                  <span class="biz-type-icon">🏨</span>
+                  <strong>Hotels</strong>
+                  <small>Rooms &amp; facilities</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="resorts" data-keywords="resort resorts vacation holiday getaway stay" data-template="modern"
+                  <span class="biz-type-icon">🌴</span>
+                  <strong>Resorts</strong>
+                  <small>Stay &amp; experiences</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="cafe-restaurant" data-keywords="cafe restaurant food dining menu kitchen coffee bakery eat" data-template="restaurant"
+                  <span class="biz-type-icon">🍽️</span>
+                  <strong>Cafe &amp; Restaurant</strong>
+                  <small>Menu, Zomato, Swiggy</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="industry" data-keywords="industry industrial manufacturing factory plant production" data-template="modern"
+                  <span class="biz-type-icon">🏭</span>
+                  <strong>Industry</strong>
+                  <small>Company profile</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="home-decors" data-keywords="home decor decoration furniture interior design house" data-template="modern"
+                  <span class="biz-type-icon">🛋️</span>
+                  <strong>Home Decors</strong>
+                  <small>Products &amp; gallery</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="jewellers" data-keywords="jewellery jewelry jeweller gold silver diamond ornaments" data-template="modern"
+                  <span class="biz-type-icon">💎</span>
+                  <strong>Jewellers</strong>
+                  <small>Collections &amp; gallery</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="cake-shops" data-keywords="cake bakery pastry dessert sweet birthday" data-template="restaurant"
+                  <span class="biz-type-icon">🎂</span>
+                  <strong>Cake Shops</strong>
+                  <small>Menu &amp; orders</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="automobile" data-keywords="auto car vehicle garage mechanic motor automobile" data-template="service"
+                  <span class="biz-type-icon">🚗</span>
+                  <strong>Automobile</strong>
+                  <small>Services &amp; sales</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="agro" data-keywords="agro agriculture farm farming seeds fertilizer rural" data-template="modern"
+                  <span class="biz-type-icon">🌾</span>
+                  <strong>Agro</strong>
+                  <small>Products &amp; contact</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="education" data-keywords="education school college institute training learning student" data-template="service"
+                  <span class="biz-type-icon">🎓</span>
+                  <strong>Education</strong>
+                  <small>Courses &amp; admissions</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="general-store" data-keywords="store shop grocery mart retail general kirana" data-template="modern"
+                  <span class="biz-type-icon">🏪</span>
+                  <strong>General Store</strong>
+                  <small>Products &amp; location</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="salon-spa" data-keywords="salon spa beauty hair parlour parlor makeup" data-template="service"
+                  <span class="biz-type-icon">💇</span>
+                  <strong>Salon &amp; Spa</strong>
+                  <small>Services &amp; pricing</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="transportation" data-keywords="transport taxi bus cab fleet logistics travel ride" data-template="service"
+                  <span class="biz-type-icon">🚌</span>
+                  <strong>Transportation</strong>
+                  <small>Fleet &amp; booking</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="gym-fitness" data-keywords="gym fitness workout yoga crossfit trainer health exercise" data-template="service"
+                  <span class="biz-type-icon">🏋️</span>
+                  <strong>Gym & Fitness</strong>
+                  <small>Memberships & classes</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="real-estate" data-keywords="real estate property house flat plot land agent broker" data-template="modern"
+                  <span class="biz-type-icon">🏠</span>
+                  <strong>Real Estate</strong>
+                  <small>Listings & agents</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="fashion-apparel" data-keywords="fashion apparel clothing clothes boutique dress wear" data-template="modern"
+                  <span class="biz-type-icon">👗</span>
+                  <strong>Fashion & Apparel</strong>
+                  <small>Clothing & collections</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="pharmacy" data-keywords="pharmacy medical store medicine chemist drugstore healthcare" data-template="modern"
+                  <span class="biz-type-icon">💊</span>
+                  <strong>Pharmacy</strong>
+                  <small>Medicines & delivery</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="pet-care" data-keywords="pet veterinary vet dog cat animal clinic grooming" data-template="service"
+                  <span class="biz-type-icon">🐾</span>
+                  <strong>Pet Care / Vet</strong>
+                  <small>Clinic & grooming</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="electronics-mobile" data-keywords="electronics mobile phone gadget laptop repair tech" data-template="modern"
+                  <span class="biz-type-icon">📱</span>
+                  <strong>Electronics & Mobile</strong>
+                  <small>Gadgets & repairs</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="travel-agency" data-keywords="travel tour package trip visa tourism holiday" data-template="modern"
+                  <span class="biz-type-icon">✈️</span>
+                  <strong>Travel Agency</strong>
+                  <small>Packages & tours</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="event-wedding" data-keywords="event wedding planner marriage party celebration" data-template="service"
+                  <span class="biz-type-icon">💍</span>
+                  <strong>Event / Wedding</strong>
+                  <small>Packages & venues</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="photography" data-keywords="photo photography studio camera wedding portfolio" data-template="modern"
+                  <span class="biz-type-icon">📷</span>
+                  <strong>Photography</strong>
+                  <small>Packages & portfolio</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="legal-services" data-keywords="legal lawyer advocate law court consultation document" data-template="service"
+                  <span class="biz-type-icon">⚖️</span>
+                  <strong>Legal Services</strong>
+                  <small>Consultations</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="construction" data-keywords="construction contractor builder building project civil" data-template="modern"
+                  <span class="biz-type-icon">🏗️</span>
+                  <strong>Construction</strong>
+                  <small>Projects & portfolio</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="laundry" data-keywords="laundry dry clean washing clothes iron" data-template="service"
+                  <span class="biz-type-icon">👕</span>
+                  <strong>Laundry & Dry Clean</strong>
+                  <small>Pickup & delivery</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="florist" data-keywords="florist flower bouquet decoration plants" data-template="modern"
+                  <span class="biz-type-icon">🌸</span>
+                  <strong>Florist</strong>
+                  <small>Bouquets & decor</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="tailor-boutique" data-keywords="tailor boutique stitching alteration custom dress" data-template="service"
+                  <span class="biz-type-icon">🧵</span>
+                  <strong>Tailor / Boutique</strong>
+                  <small>Custom stitching</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="coaching-tuition" data-keywords="coaching tuition class course exam competitive study" data-template="service"
+                  <span class="biz-type-icon">📚</span>
+                  <strong>Coaching / Tuition</strong>
+                  <small>Courses & batches</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="hardware-tools" data-keywords="hardware tools paint plumbing electrical supply" data-template="modern"
+                  <span class="biz-type-icon">🔧</span>
+                  <strong>Hardware & Tools</strong>
+                  <small>Products & supply</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="furniture-store" data-keywords="furniture sofa bed chair table modular" data-template="modern"
+                  <span class="biz-type-icon">🪑</span>
+                  <strong>Furniture Store</strong>
+                  <small>Sofas, beds & more</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="beauty-cosmetics" data-keywords="beauty cosmetics makeup skincare cosmetic" data-template="modern"
+                  <span class="biz-type-icon">💄</span>
+                  <strong>Beauty / Cosmetics</strong>
+                  <small>Skincare & makeup</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="bookstore" data-keywords="book bookstore stationery school supplies novel" data-template="modern"
+                  <span class="biz-type-icon">📖</span>
+                  <strong>Bookstore / Stationery</strong>
+                  <small>Books & supplies</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="logistics-courier" data-keywords="logistics courier shipping delivery parcel cargo fleet" data-template="service"
+                  <span class="biz-type-icon">📦</span>
+                  <strong>Logistics / Courier</strong>
+                  <small>Shipping & tracking</small>
+                </button>
+                <button type="button" class="biz-type-card" data-type="other" data-template="modern" data-keywords="other misc custom general business anything else">
+                  <span class="biz-type-icon">✨</span>
+                  <strong>Other</strong>
+                  <small>Custom / not listed</small>
+                </button>
+
+              </div>
+              <p id="biz-type-error" class="error-inline" hidden>Please select a business type to continue.</p>
+            </div>
+
+            <div class="form-group full" id="block-after-type" hidden>
+              <div class="selected-type-banner" id="selected-type-banner"></div>
+            </div>
+
+            <div class="form-group full type-dependent" hidden>
+              <label>Business Name <span class="required">*</span></label>
+              <input type="text" name="business_name" id="field-business-name" placeholder="e.g. Hyde-Out Cafe" />
+            </div>
+
+            <div class="form-group type-dependent" hidden>
+              <label>Year Established</label>
+              <input type="number" name="year_established" placeholder="e.g. 2019" min="1900" max="2026" />
+            </div>
+
+            <div class="form-group full type-dependent" hidden>
+              <label>Sub-Category / Specialty Tags</label>
+              <input type="text" name="specialty_tags" id="field-specialty" placeholder="e.g. Café · Lounge · Family Restaurant" />
+              <small>Separate with · or commas</small>
+            </div>
+
+            <div class="form-group full type-dependent" hidden>
+              <label>Short Tagline <span class="required">*</span></label>
+              <input type="text" name="tagline" id="field-tagline" maxlength="120" placeholder="A warm corner on Jalna Road for long breakfasts..." />
+              <small>Max 120 characters</small>
+            </div>
+
+            <div class="form-group full type-dependent" hidden>
+              <label>Our Story / About <span class="required">*</span></label>
+              <textarea name="about" id="field-about" rows="6" maxlength="900" placeholder="Write 80–100 words about your business — who you are, what makes you special, and what customers can expect..."></textarea>
+              <div class="word-count-row">
+                <small class="helper">Use <strong>80–100 words</strong> so text matches the About image height.</small>
+                <small id="about-word-count" class="word-count">0 / 100 words</small>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label>About section image</label>
+              <div class="upload-box" id="about-image-upload">
+                <input type="file" name="about_image" accept="image/jpeg,image/jpg,image/png,image/webp" />
+                <div class="upload-content">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                  <p>Click or drag About image here</p>
+                  <small>Best: 680×880 px · Preview appears below after you choose a file</small>
+                </div>
+                <div class="upload-preview" id="about-image-preview"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 2: Contact & Location ==================== -->
+        <section class="form-step" data-step="2">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Full Address <span class="required">*</span></label>
+              <textarea name="address" rows="2" placeholder="Chetan Trade Center, Opp. SFS School, Jalna Road" required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label>City <span class="required">*</span></label>
+              <input type="text" name="city" placeholder="Chhatrapati Sambhajinagar" required />
+            </div>
+
+            <div class="form-group">
+              <label>Pincode</label>
+              <input type="text" name="pincode" placeholder="431001" />
+            </div>
+
+            <div class="form-group">
+              <label>Primary Phone <span class="required">*</span></label>
+              <input type="tel" name="phone_primary" placeholder="+91 98907 77333" required />
+            </div>
+
+            <div class="form-group">
+              <label>WhatsApp Number</label>
+              <input type="tel" name="phone_whatsapp" placeholder="+91 98907 77333" />
+            </div>
+
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" name="email" placeholder="hello@yourbusiness.com" />
+            </div>
+
+            <div class="form-group">
+              <label>Google Maps Link</label>
+              <input type="url" name="maps_link" placeholder="https://maps.google.com/..." />
+            </div>
+
+            <div class="form-group full">
+              <label>Business Hours</label>
+              <div class="hours-grid">
+                <div class="hours-row">
+                  <span>Monday – Sunday</span>
+                  <input type="text" name="hours" placeholder="Open daily · 9:00 AM – 11:00 PM" />
+                </div>
+              </div>
+              <small>Example: Open daily · All-day breakfast served</small>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 3: Branding ==================== -->
+        <section class="form-step" data-step="3">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Logo Upload <span class="required">*</span></label>
+              <div class="upload-box" id="logo-upload">
+                <input type="file" name="logo" accept="image/png,image/jpeg,image/jpg,image/webp,image/svg+xml" />
+                <div class="upload-content">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                  <p>Click or drag logo here</p>
+                  <small>Best: <strong>512×512 px</strong> (square PNG/JPG). Shown as a circle — edges are cropped to fit.</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Favicon (optional)</label>
+              <div class="upload-box small">
+                <input type="file" name="favicon" accept="image/png,image/x-icon" />
+                <div class="upload-content">
+                  <p>Upload favicon</p>
+                  <small>Best: 32×32 or 64×64 px · PNG/ICO</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label>Colour palette <span class="required">*</span></label>
+              <p class="helper">Tap one frame — 4 colours work together on your profile.</p>
+              <input type="hidden" name="color_primary" id="color_primary" value="#c97b3a" />
+              <input type="hidden" name="color_secondary" id="color_secondary" value="#1a1a1a" />
+              <input type="hidden" name="color_accent" id="color_accent" value="#f5f0e8" />
+              <input type="hidden" name="color_highlight" id="color_highlight" value="#f5c542" />
+              <div class="palette-grid" id="palette-grid">
+                <button type="button" class="palette-card selected" data-p="#c97b3a" data-s="#1a1208" data-a="#f5f0e8" data-h="#f5c542">
+                  <div class="palette-swatches"><span class="sw" style="background:#c97b3a"></span><span class="sw" style="background:#1a1208"></span><span class="sw" style="background:#f5f0e8"></span><span class="sw" style="background:#f5c542"></span></div>
+                  <strong>Warm Cafe</strong>
+                </button>
+                <button type="button" class="palette-card" data-p="#6d28d9" data-s="#1e1b4b" data-a="#f5f3ff" data-h="#c4b5fd">
+                  <div class="palette-swatches"><span class="sw" style="background:#6d28d9"></span><span class="sw" style="background:#1e1b4b"></span><span class="sw" style="background:#f5f3ff"></span><span class="sw" style="background:#c4b5fd"></span></div>
+                  <strong>Royal Purple</strong>
+                </button>
+                <button type="button" class="palette-card" data-p="#e11d48" data-s="#1c1917" data-a="#fff1f2" data-h="#fb7185">
+                  <div class="palette-swatches"><span class="sw" style="background:#e11d48"></span><span class="sw" style="background:#1c1917"></span><span class="sw" style="background:#fff1f2"></span><span class="sw" style="background:#fb7185"></span></div>
+                  <strong>Bold Red</strong>
+                </button>
+                <button type="button" class="palette-card" data-p="#0d9488" data-s="#042f2e" data-a="#f0fdfa" data-h="#2dd4bf">
+                  <div class="palette-swatches"><span class="sw" style="background:#0d9488"></span><span class="sw" style="background:#042f2e"></span><span class="sw" style="background:#f0fdfa"></span><span class="sw" style="background:#2dd4bf"></span></div>
+                  <strong>Fresh Teal</strong>
+                </button>
+                <button type="button" class="palette-card" data-p="#2563eb" data-s="#0f172a" data-a="#eff6ff" data-h="#60a5fa">
+                  <div class="palette-swatches"><span class="sw" style="background:#2563eb"></span><span class="sw" style="background:#0f172a"></span><span class="sw" style="background:#eff6ff"></span><span class="sw" style="background:#60a5fa"></span></div>
+                  <strong>Ocean Blue</strong>
+                </button>
+                <button type="button" class="palette-card" data-p="#d97706" data-s="#1c1917" data-a="#fffbeb" data-h="#fbbf24">
+                  <div class="palette-swatches"><span class="sw" style="background:#d97706"></span><span class="sw" style="background:#1c1917"></span><span class="sw" style="background:#fffbeb"></span><span class="sw" style="background:#fbbf24"></span></div>
+                  <strong>Golden Spice</strong>
+                </button>
+                <button type="button" class="palette-card" data-p="#059669" data-s="#064e3b" data-a="#ecfdf5" data-h="#34d399">
+                  <div class="palette-swatches"><span class="sw" style="background:#059669"></span><span class="sw" style="background:#064e3b"></span><span class="sw" style="background:#ecfdf5"></span><span class="sw" style="background:#34d399"></span></div>
+                  <strong>Green Fresh</strong>
+                </button>
+                <button type="button" class="palette-card" data-p="#db2777" data-s="#500724" data-a="#fdf2f8" data-h="#f472b6">
+                  <div class="palette-swatches"><span class="sw" style="background:#db2777"></span><span class="sw" style="background:#500724"></span><span class="sw" style="background:#fdf2f8"></span><span class="sw" style="background:#f472b6"></span></div>
+                  <strong>Rose Pink</strong>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+                <!-- ==================== STEP 4: Cover / Hero ==================== -->
+        <section class="form-step" data-step="4">
+          <div class="form-grid">
+            <div class="form-group full type-banner" id="step4-banner">
+              <div class="selected-type-banner" id="step4-type-hint">Select a business type in Step 1 first.</div>
+            </div>
+
+            <div class="form-group full">
+              <label id="step4-cover-label">Cover / Banner Image</label>
+              <div class="upload-box">
+                <input type="file" name="hero_media" accept="image/jpeg,image/jpg,image/png,image/webp,video/mp4,video/webm" />
+                <div class="upload-content">
+                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                  <p id="step4-cover-help">Upload cover / banner image</p>
+                  <small>Best: 1920×1080 px · JPG/WebP · Max 5MB</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label id="step4-headline-label">Headline on cover</label>
+              <input type="text" name="hero_headline" id="field-hero-headline" placeholder="Your business name" />
+              <small id="step4-headline-hint">Usually your business name</small>
+            </div>
+
+            <div class="form-group full">
+              <label id="step4-sub-label">Sub-headline / short line</label>
+              <textarea name="hero_subheadline" id="field-hero-sub" rows="2" placeholder="One line under the title"></textarea>
+            </div>
+
+            <!-- Food CTAs -->
+            <div class="form-group full field-mode-menu" id="cta-food-block" hidden>
+              <label>Buttons to show on profile</label>
+              <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="order" checked /> Order Online</label>
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="directions" checked /> Get Directions</label>
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="call" checked /> Call Us</label>
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="whatsapp" checked /> WhatsApp</label>
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="save_contact" checked /> Add to Contact</label>
+              </div>
+            </div>
+
+            <!-- Service CTAs -->
+            <div class="form-group full field-mode-services" id="cta-service-block" hidden>
+              <label>Buttons to show on profile</label>
+              <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="call" checked /> Call Us</label>
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="whatsapp" checked /> WhatsApp / Enquire</label>
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="directions" checked /> Get Directions</label>
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="book_table" checked /> Book Appointment</label>
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="save_contact" checked /> Add to Contact</label>
+              </div>
+            </div>
+
+            <!-- Product / modern CTAs -->
+            <div class="form-group full field-mode-products" id="cta-product-block" hidden>
+              <label>Buttons to show on profile</label>
+              <div class="checkbox-grid">
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="call" checked /> Call Us</label>
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="whatsapp" checked /> WhatsApp</label>
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="directions" checked /> Get Directions</label>
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="save_contact" checked /> Add to Contact</label>
+                <label class="checkbox-item"><input type="checkbox" name="cta[]" value="sms" /> SMS</label>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 5: Menu / Services / Products ==================== -->
+        <section class="form-step" data-step="5">
+          <div class="form-grid">
+            <div class="form-group full">
+              <div class="selected-type-banner" id="step5-type-hint">Select a business type in Step 1 first.</div>
+            </div>
+
+            <div class="form-group full">
+              <label id="offer-label">Categories</label>
+              <p class="helper" id="offer-helper">Add categories for what you offer.</p>
+              <div id="categories-container">
+                <div class="category-row">
+                  <input type="text" name="categories[]" id="cat-input-0" placeholder="Category name" />
+                  <button type="button" class="btn-icon remove-category" title="Remove">×</button>
+                </div>
+              </div>
+              <button type="button" class="btn-secondary" id="add-category">+ Add Category</button>
+            </div>
+
+            <div class="form-group full">
+              <label id="featured-label">Featured items (optional)</label>
+              <textarea name="featured_items" id="field-featured" rows="4" placeholder="List items, one per line or comma separated"></textarea>
+              <small id="featured-hint">These appear on your public profile</small>
+            </div>
+
+            <!-- Extra hint blocks by mode -->
+            <div class="form-group full field-mode-menu" hidden>
+              <p class="helper" style="margin:0">Example for restaurants: Breakfast, Pizza, Beverages — then list dishes in Featured.</p>
+            </div>
+            <div class="form-group full field-mode-services" hidden>
+              <p class="helper" style="margin:0">Example for services: Consultation, Treatments — then list services with prices in Featured.</p>
+            </div>
+            <div class="form-group full field-mode-products" hidden>
+              <p class="helper" style="margin:0">Example for shops: Gold, Diamond, Daily wear — then list collections in Featured.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 6: Gallery ==================== -->
+        <section class="form-step" data-step="6">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Upload Photos (Interior, Food, Products, Team)</label>
+              <div class="upload-box large">
+                <input type="file" name="gallery_images" accept="image/*,video/mp4,video/webm,video/quicktime" multiple />
+                <div class="upload-content">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                  <p>Photos only (videos have their own box below)</p>
+                  <small>Best: 1200×800 px · JPG/WebP · Up to 20 images · Max 5MB each</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label>Upload Short Videos (optional)</label>
+              <div class="upload-box">
+                <input type="file" name="gallery_videos" accept="video/mp4,video/webm,video/quicktime,video/*" multiple />
+                <div class="upload-content">
+                  <p>Click or drag videos here</p>
+                  <small>Best: MP4 · Max 25MB · Up to 30 seconds</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full" id="scrolling-gallery-permission">
+              <label class="check-row" style="display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:14px 16px;border:1px solid #e2e8f0;border-radius:12px;background:#f8fafc">
+                <input type="checkbox" name="scrolling_gallery" id="field-scrolling-gallery" style="margin-top:4px;width:18px;height:18px;accent-color:#e11d48" />
+                <span>
+                  <strong style="display:block;font-size:.95rem">Scrolling image strip in Gallery</strong>
+                  <small style="color:#64748b;line-height:1.45;display:block;margin-top:4px">Optional. If enabled, your gallery photos also appear as a continuous scrolling strip on the profile.</small>
+                </span>
+              </label>
+            </div>
+          </div>
+        </section>
+
+<!-- ==================== STEP 7: Ordering & Social ==================== -->
+        <section class="form-step" data-step="7">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Zomato Link</label>
+              <input type="url" name="zomato_link" placeholder="https://www.zomato.com/..." />
+            </div>
+            <div class="form-group">
+              <label>Swiggy Link</label>
+              <input type="url" name="swiggy_link" placeholder="https://www.swiggy.com/..." />
+            </div>
+
+            <div class="form-group">
+              <label>Instagram URL</label>
+              <input type="url" name="instagram" placeholder="https://instagram.com/yourpage" />
+            </div>
+            <div class="form-group">
+              <label>Facebook URL</label>
+              <input type="url" name="facebook" placeholder="https://facebook.com/yourpage" />
+            </div>
+            <div class="form-group">
+              <label>YouTube URL</label>
+              <input type="url" name="youtube" placeholder="https://youtube.com/..." />
+            </div>
+            <div class="form-group full">
+              <label>Google Reviews link</label>
+              <input type="url" name="google_business" id="google_reviews_link" placeholder="https://g.page/... or Google Maps place link" />
+              <small class="helper">Paste your Google Business / Maps link. This opens the Google Reviews section on the profile.</small>
+            </div>
+
+            <div class="form-group full">
+              <label class="checkbox-item large">
+                <input type="checkbox" name="show_reviews" checked />
+                Show Google Reviews section on website
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== STEP 8: Final Settings ==================== -->
+        <section class="form-step" data-step="8">
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Preferred Subdomain <span class="required">*</span></label>
+              <div class="subdomain-input">
+                <input type="text" name="subdomain" placeholder="hydeoutcafe" required />
+                <span class="suffix">.grobizzz.in</span>
+              </div>
+              <small>Only letters, numbers and hyphens. This will be your website address.</small>
+            </div>
+
+            <div class="form-group full">
+              <label>Custom Domain (optional – later)</label>
+              <input type="text" name="custom_domain" placeholder="www.yourbusiness.com" />
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-item large">
+                <input type="checkbox" name="floating_whatsapp" checked />
+                Show floating WhatsApp button
+              </label>
+            </div>
+            <div class="form-group">
+              <label class="checkbox-item large">
+                <input type="checkbox" name="share_button" checked />
+                Show share button
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label class="checkbox-item large">
+                <input type="checkbox" name="add_to_contact" checked />
+                Show “Add to Contact” button (downloads .vcf)
+              </label>
+            </div>
+
+            <div class="form-group full">
+              <label>SEO Keywords (optional)</label>
+              <input type="text" name="seo_keywords" placeholder="cafe, restaurant, best breakfast, jalna road" />
+            </div>
+
+            <div class="form-group full">
+              <label>Meta Description (optional)</label>
+              <textarea name="meta_description" rows="2" placeholder="A short description that appears in Google search results..."></textarea>
+            </div>
+
+            <div class="success-box">
+              <h3>🎉 Almost done!</h3>
+              <p>Click <strong>Generate Website</strong> and your professional site will be ready in under a minute on your chosen subdomain.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Navigation Buttons -->
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" id="prev-btn" disabled>← Previous</button>
+          <button type="button" class="btn-primary" id="next-btn">Next Step →</button>
+          <button type="submit" class="btn-primary generate" id="generate-btn" style="display:none">Generate My Website 🚀</button>
+        </div>
+      </form>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/smart-text.js"></script>
+  <script src="js/build-animation.js?v=3"></script>
+  <script src="js/form.js?v=3"></script>
+</body>
+</html>

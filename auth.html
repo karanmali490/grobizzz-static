@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign in – Grobizzz</title>
+  <meta name="description" content="Sign in to Grobizzz to create and manage your business website." />
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="icon" href="images/grobizzz-logo.png" type="image/png" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <link rel="stylesheet" href="css/loader.css?v=3" />
+  <script src="js/loader.js?v=3"></script>
+  <link rel="stylesheet" href="css/ui-polish.css?v=3" />
+</head>
+<body>
+  <div class="auth-shell">
+    <!-- Left: brand panel -->
+    <aside class="auth-brand" aria-hidden="false">
+      <a class="brand-logo" href="index.html">
+        <img src="images/grobizzz-logo.png" alt="Grobizzz" onerror="this.style.display='none'" />
+        <span>Grobizzz</span>
+      </a>
+      <div class="brand-copy">
+        <h2>Your business website,<br />ready in minutes.</h2>
+        <p>Create a professional profile, share one link with customers, and manage everything from your dashboard.</p>
+        <ul class="brand-points">
+          <li><i class="fa-solid fa-check"></i> Multi-template business pages</li>
+          <li><i class="fa-solid fa-check"></i> Preview before you publish</li>
+          <li><i class="fa-solid fa-check"></i> WhatsApp, call &amp; maps ready</li>
+        </ul>
+      </div>
+      <p class="brand-foot">© Grobizzz · <a href="https://grobizzz.in/" target="_blank" rel="noopener">grobizzz.in</a></p>
+    </aside>
+
+    <!-- Right: form -->
+    <main class="auth-main" id="auth-main">
+      <div class="auth-card" id="login-panel">
+        <div class="card-top mobile-only">
+          <a class="brand-logo compact" href="index.html">
+            <img src="images/grobizzz-logo.png" alt="Grobizzz" onerror="this.style.display='none'" />
+            <span>Grobizzz</span>
+          </a>
+        </div>
+
+        <div id="login-view">
+        <h1 id="title">Welcome back</h1>
+        <p class="sub" id="subtitle">Sign in to continue to your dashboard.</p>
+
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab active" data-mode="login" role="tab" aria-selected="true">Sign in</button>
+          <button type="button" class="tab" data-mode="signup" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <form id="auth-form" autocomplete="on" novalidate>
+          <div class="field" id="name-field" hidden>
+            <label for="full_name">Full name</label>
+            <div class="input-wrap">
+              <i class="fa-regular fa-user" aria-hidden="true"></i>
+              <input id="full_name" name="full_name" type="text" placeholder="Your full name" autocomplete="name" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <div class="input-wrap">
+              <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+              <input id="email" name="email" type="email" required placeholder="you@company.com" autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap">
+              <i class="fa-solid fa-lock" aria-hidden="true"></i>
+              <input id="password" name="password" type="password" required minlength="6" placeholder="Min. 6 characters" autocomplete="current-password" />
+              <button type="button" class="toggle-pass" id="toggle-pass" aria-label="Show password">
+                <i class="fa-regular fa-eye" id="toggle-pass-icon"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="row-opts" id="login-opts">
+            <label class="check">
+              <input type="checkbox" id="remember" />
+              <span>Remember me</span>
+            </label>
+            <button type="button" class="link-btn" id="forgot-btn">Forgot password?</button>
+          </div>
+
+          <button class="btn-primary" type="submit" id="submit-btn">
+            <span class="btn-text">Sign in</span>
+            <span class="btn-loader" hidden><i class="fa-solid fa-spinner fa-spin"></i> Please wait…</span>
+          </button>
+
+          <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        </form>
+        </div><!-- /login-view -->
+
+
+        <!-- Set new password (opened from Supabase email link) -->
+        <div id="reset-panel" hidden>
+          <h1>Set new password</h1>
+          <p class="sub">Choose a new password for your Grobizzz account.</p>
+          <form id="reset-form" autocomplete="on">
+            <div class="field">
+              <label for="new_password">New password</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                <input id="new_password" name="new_password" type="password" required minlength="6" placeholder="Min. 6 characters" autocomplete="new-password" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="confirm_password">Confirm password</label>
+              <div class="input-wrap">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                <input id="confirm_password" name="confirm_password" type="password" required minlength="6" placeholder="Repeat password" autocomplete="new-password" />
+              </div>
+            </div>
+            <button class="btn-primary" type="submit" id="reset-btn">
+              <span class="btn-text">Update password</span>
+              <span class="btn-loader" hidden><i class="fa-solid fa-spinner fa-spin"></i> Please wait…</span>
+            </button>
+            <p class="msg" id="reset-msg" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <p class="foot">
+          <a href="index.html">← Back to home</a>
+        </p>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/auth-ui.js"></script>
+</body>
+</html>
