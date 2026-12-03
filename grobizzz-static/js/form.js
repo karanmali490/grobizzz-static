@@ -1694,19 +1694,29 @@ document.addEventListener('DOMContentLoaded', () => {
       // Preview only — not live until payment + publish
       const previewUrl = 'profile.html?slug=' + encodeURIComponent(slug) + '&preview=1';
       if (editingId && (business.status === 'published' || editingStatus === 'published')) {
-        alert('Changes saved!\n\nYour live profile was updated.');
-        window.location.href = (siteCfg.PROFILE_BASE || 'profile.html?slug=') + encodeURIComponent(business.slug || editingSlug || slug);
+        const liveUrl = (siteCfg.PROFILE_BASE || 'profile.html?slug=') + encodeURIComponent(business.slug || editingSlug || slug);
+        if (window.GrobizzzBuild) {
+          window.GrobizzzBuild.complete({ url: liveUrl, name: business.business_name, mode: 'update' });
+        } else {
+          alert('Changes saved!\n\nYour live profile was updated.');
+          window.location.href = liveUrl;
+        }
       } else {
-        alert(
-          'Draft saved!\n\n' +
-          (business.business_name || '') + '\n' +
-          'Preview your website next.\n' +
-          'It stays private until you Pay & Publish.'
-        );
-        window.location.href = previewUrl;
+        if (window.GrobizzzBuild) {
+          window.GrobizzzBuild.complete({ url: previewUrl, name: business.business_name, mode: 'create' });
+        } else {
+          alert(
+            'Draft saved!\n\n' +
+            (business.business_name || '') + '\n' +
+            'Preview your website next.\n' +
+            'It stays private until you Pay & Publish.'
+          );
+          window.location.href = previewUrl;
+        }
       }
     } catch (err) {
       console.error(err);
+      if (window.GrobizzzBuild) window.GrobizzzBuild.fail();
       alert('Unable to create profile. ' + (err.message || 'Please try again.'));
       generateBtn.textContent = 'Generate My Website 🚀';
       generateBtn.disabled = false;

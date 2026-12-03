@@ -134,9 +134,13 @@
         publishAfterPayment(response)
           .then(function () {
             msg('Published! Opening your live site…', false);
-            setTimeout(function () {
-              window.location.href = profileUrl(slug);
-            }, 1000);
+            if (window.GrobizzzBuild) {
+              window.GrobizzzBuild.complete({ url: profileUrl(slug), name: bizName, mode: 'live' });
+            } else {
+              setTimeout(function () {
+                window.location.href = profileUrl(slug);
+              }, 1000);
+            }
           })
           .catch(function (e) {
             console.error(e);

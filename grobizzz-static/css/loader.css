@@ -1,0 +1,35 @@
+/* GROBizzz animated loading screen — additive, does not touch page logic */
+#gbz-loader{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse 70% 60% at 20% 30%,rgba(120,20,60,.55),transparent 60%),
+             radial-gradient(ellipse 60% 50% at 80% 70%,rgba(20,60,70,.45),transparent 60%),#0a0e1a;
+  color:#fff;font-family:Inter,system-ui,sans-serif;transition:opacity .5s ease,visibility .5s ease}
+#gbz-loader.gbz-hide{opacity:0;visibility:hidden;pointer-events:none}
+.gbz-stage{position:relative;width:min(340px,86vw);text-align:center}
+.gbz-orbit{position:relative;width:220px;height:220px;margin:0 auto 22px}
+.gbz-orbit::before,.gbz-orbit::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(255,255,255,.14);animation:gbz-spin 24s linear infinite}
+.gbz-orbit::after{inset:26px;border-style:solid;border-color:rgba(244,63,94,.25);animation-duration:14s;animation-direction:reverse}
+.gbz-logo{position:absolute;inset:50% auto auto 50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:24px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;
+  box-shadow:0 0 0 0 rgba(244,63,94,.5);animation:gbz-pulse 1.8s ease-out infinite;overflow:hidden}
+.gbz-logo img{width:70%;height:70%;object-fit:contain}
+.gbz-logo b{font-size:2.2rem;font-weight:800;background:linear-gradient(135deg,#ff8fb8,#c4b5fd,#5eead4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* stickers ride the orbit */
+.gbz-sticker{position:absolute;inset:0;animation:gbz-orb 12s linear infinite}
+.gbz-sticker span{position:absolute;left:50%;top:-6px;width:44px;height:44px;margin-left:-22px;display:grid;place-items:center;font-size:1.5rem;
+  background:#fff;border-radius:14px;box-shadow:0 8px 20px rgba(0,0,0,.4),0 0 0 3px rgba(255,255,255,.9);
+  transform:rotate(calc(var(--a) * -1));animation:gbz-counter 12s linear infinite,gbz-bob 2.4s ease-in-out infinite}
+.gbz-title{font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+.gbz-tip{min-height:1.4em;margin:6px 0 18px;color:rgba(255,255,255,.7);font-size:.92rem;transition:opacity .3s}
+.gbz-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}
+.gbz-bar i{display:block;height:100%;width:30%;border-radius:99px;background:linear-gradient(90deg,#f43f5e,#c4b5fd,#5eead4);animation:gbz-load 1.5s ease-in-out infinite}
+.gbz-confetti{position:absolute;left:50%;top:40%;pointer-events:none}
+@keyframes gbz-spin{to{transform:rotate(360deg)}}
+@keyframes gbz-orb{from{transform:rotate(var(--a))}to{transform:rotate(calc(var(--a) + 360deg))}}
+@keyframes gbz-counter{from{transform:rotate(calc(var(--a) * -1))}to{transform:rotate(calc(var(--a) * -1 - 360deg))}}
+@keyframes gbz-bob{0%,100%{translate:0 0}50%{translate:0 -5px}}
+@keyframes gbz-pulse{0%{box-shadow:0 0 0 0 rgba(244,63,94,.5)}100%{box-shadow:0 0 0 34px rgba(244,63,94,0)}}
+@keyframes gbz-load{0%{transform:translateX(-110%)}100%{transform:translateX(380%)}}
+@media (prefers-reduced-motion:reduce){
+  #gbz-loader *,#gbz-loader *::before,#gbz-loader *::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .gbz-bar i{width:100%}
+}
