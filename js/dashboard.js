@@ -287,6 +287,53 @@
     }
   }
 
+
+  async function loadLeads() {
+    var box = document.getElementById('leads-list');
+    var summary = document.getElementById('leads-summary');
+    if (!box) return;
+    var c = client();
+    if (!c) return;
+    try {
+      var userRes = await c.auth.getUser();
+      var user = userRes.data && userRes.data.user;
+      if (!user) return;
+      var biz = await c.from('businesses').select('id,business_name,slug').eq('user_id', user.id);
+      var ids = (biz.data || []).map(function (b) { return b.id; });
+      if (!ids.length) {
+        if (summary) summary.textContent = 'No profiles yet.';
+        return;
+      }
+      var map = {};
+      (biz.data || []).forEach(function (b) { map[b.id] = b.business_name || b.slug; });
+      var res = await c.from('leads').select('*').in('business_id', ids).order('created_at', { ascending: false }).limit(30);
+      if (res.error) {
+        if (summary) summary.textContent = 'Run supabase/leads.sql to enable enquiries. ' + (res.error.message || '');
+        return;
+      }
+      var rows = res.data || [];
+      if (summary) summary.textContent = rows.length + ' recent enquiries';
+      box.innerHTML = '';
+      if (!rows.length) {
+        box.innerHTML = '<p style="opacity:.7;font-size:.9rem">When customers submit the enquiry form on your profile, they appear here.</p>';
+        return;
+      }
+      rows.forEach(function (L) {
+        var div = document.createElement('div');
+        div.style.cssText = 'padding:12px 14px;margin-bottom:8px;border-radius:12px;border:1px solid rgba(255,255,255,.1);font-size:.88rem';
+        div.innerHTML =
+          '<strong>' + (L.name || 'Lead') + '</strong> · ' + (L.phone || '') +
+          '<div style="opacity:.75;margin-top:4px">' + (map[L.business_id] || L.slug || '') + '</div>' +
+          (L.message ? '<div style="margin-top:6px">' + String(L.message).replace(/</g,'&lt;') + '</div>' : '') +
+          '<div style="opacity:.5;font-size:.75rem;margin-top:6px">' + (L.created_at || '') + '</div>';
+        box.appendChild(div);
+      });
+    } catch (e) {
+      console.error(e);
+      if (summary) summary.textContent = 'Could not load leads.';
+    }
+  }
+
   async function loadProfiles() {
     var list = document.getElementById('profiles-list');
     var msg = document.getElementById('profiles-list-msg');
@@ -359,6 +406,22 @@
 
         // Edit always
         actions.appendChild(linkBtn('edit-profile.html?slug=' + encodeURIComponent(r.slug || ''), '✏️ Edit profile', false));
+        (function () {
+          var qrBtn = document.createElement('button');
+          qrBtn.type = 'button';
+          qrBtn.textContent = '📱 QR code';
+          qrBtn.style.cssText = 'padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);color:#fff;font-size:.8rem;font-weight:600;cursor:pointer;background:transparent';
+          qrBtn.addEventListener('click', function () {
+            var url = (window.GrobizzzMarket && window.GrobizzzMarket.qrUrlForSlug)
+              ? window.GrobizzzMarket.qrUrlForSlug(r.slug)
+              : 'https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=' + encodeURIComponent((cfg.PUBLIC_SITE_URL || location.origin).replace(/\/$/, '') + '/' + encodeURIComponent(r.slug || ''));
+            var w = window.open('', 'qr', 'width=320,height=400');
+            if (w) {
+              w.document.write('<title>QR</title><div style="font-family:system-ui;text-align:center;padding:20px"><h3 style="margin:0 0 12px">' + (r.business_name || r.slug || '') + '</h3><img src="' + url + '" width="200" height="200"/><p style="font-size:12px;color:#64748b">Scan to open profile</p><a href="' + url + '" download>Download</a></div>');
+            }
+          });
+          actions.appendChild(qrBtn);
+        })();
 
         if (isLive) {
           actions.appendChild(linkBtn((cfg.PROFILE_BASE || 'profile.html?slug=') + encodeURIComponent(r.slug || ''), '🌐 View live', true));
@@ -422,5 +485,6 @@
     loadProfiles();
     loadSubscription();
     loadAnalytics();
+    loadLeads();
   })();
 })();

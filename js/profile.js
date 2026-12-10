@@ -1026,6 +1026,11 @@
     bindNavbar();
     bindShare(b);
     try {
+      if (window.GrobizzzMarket && window.GrobizzzMarket.enhanceProfile) {
+        window.GrobizzzMarket.enhanceProfile(b);
+      }
+    } catch (eM) { console.warn(eM); }
+    try {
       if (window.GrobizzzI18n) {
         window.GrobizzzI18n.mountToggle();
         window.GrobizzzI18n.applyToProfile();
